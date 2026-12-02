@@ -73,6 +73,7 @@
     <image:image><image:loc>https://icaropintolira.vercel.app/assets/hiraku-codeforces-icon.svg</image:loc></image:image>
     <image:image><image:loc>https://icaropintolira.vercel.app/assets/hiraku-codeforces/banner.png</image:loc></image:image>
     <image:image><image:loc>https://icaropintolira.vercel.app/assets/hiraku-codeforces/popup.png</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/hiraku-codeforces/appearance.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://icaropintolira.vercel.app/projetos/better-polygon-codeforces</loc>
