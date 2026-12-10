@@ -24,6 +24,8 @@ export interface LatestRelease {
   url: string;
   files: DownloadFile[];
   totalDownloads: number;
+  /** Instalador sem sudo/sem FUSE (`instalar-sem-sudo.sh`), no link fixo da última versão. */
+  noSudoScript?: string;
 }
 
 export type ReleaseState =
@@ -57,6 +59,8 @@ export function classify(asset: ApiAsset): DownloadFile | null {
   if (n.endsWith('.deb')) return { ...base, platform: 'linux', kind: 'DEB', hint: 'Debian, Ubuntu e derivados' };
   if (n.endsWith('.rpm')) return { ...base, platform: 'linux', kind: 'RPM', hint: 'Fedora e derivados' };
   if (n.endsWith('.appimage')) return { ...base, platform: 'linux', kind: 'AppImage', hint: 'Portátil, qualquer distribuição' };
+  // binário de terminal sem extensão (ex.: hiraku-linux-x86_64): roda sem instalar nem sudo
+  if (/-linux-(x86_64|amd64|aarch64|arm64)$/.test(n)) return { ...base, platform: 'linux', kind: 'Terminal', hint: 'Só o comando, sem instalar e sem sudo' };
   return null;
 }
 
@@ -67,7 +71,7 @@ export const ARCH_LABEL: Record<Platform, Record<Arch, string>> = {
 };
 
 const PLATFORM_ORDER: Record<Platform, number> = { windows: 0, macos: 1, linux: 2 };
-const KIND_ORDER = ['Instalador', 'MSI', 'DMG', 'DEB', 'RPM', 'AppImage'];
+const KIND_ORDER = ['Instalador', 'MSI', 'DMG', 'DEB', 'RPM', 'AppImage', 'Terminal'];
 
 function toRelease(r: ApiRelease): LatestRelease {
   const files = r.assets
@@ -83,6 +87,9 @@ function toRelease(r: ApiRelease): LatestRelease {
     url: r.html_url,
     files,
     totalDownloads: r.assets.reduce((sum, a) => sum + a.download_count, 0),
+    noSudoScript: r.assets
+      .find((a) => a.name === 'instalar-sem-sudo.sh')
+      ?.browser_download_url.replace(/\/download\/[^/]+\//, '/latest/download/'),
   };
 }
 
