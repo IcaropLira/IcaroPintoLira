@@ -64,6 +64,7 @@ export default function Home() {
 
   const setup = useMemo(() => projects.filter((p) => p.category === 'setup'), []);
   const masterProjects = useMemo(() => projects.filter((p) => p.category === 'apps'), []);
+  const ifProjects = useMemo(() => projects.filter((p) => p.category === 'edificacoes'), []);
   const competitiveProjects = useMemo(
     () => projects.filter((p) => p.category === 'competitiva' && p.slug !== 'mrcpp'),
     []
@@ -71,7 +72,7 @@ export default function Home() {
 
   const displayedRest = useMemo(() => {
     if (filter === 'todos') {
-      return projects.filter((p) => p.category !== 'setup' && p.slug !== 'mrcpp');
+      return projects.filter((p) => p.category !== 'setup' && p.category !== 'edificacoes' && p.slug !== 'mrcpp');
     }
     return competitiveProjects;
   }, [filter, competitiveProjects]);
@@ -254,6 +255,28 @@ int main() {
           </Reveal>
         </div>
       </section>
+
+      {/* 06 — TEMPO DE IF (aparece quando houver projetos com category: edificacoes) */}
+      {ifProjects.length > 0 && (
+        <section id="if">
+          <div className="w">
+            <Reveal>
+              <div className="k">06 — antes da computação</div>
+              <h2>Do tempo de IF, <em>em Edificações.</em></h2>
+              <p className="lead">
+                Antes da Ciência da Computação, fiz o técnico em Edificações no IF. Já ali eu desenvolvia utilitários e ferramentas para resolver problemas de obra e de projeto.
+              </p>
+              <div className="grid">
+                {ifProjects.map((p, i) => (
+                  <div key={p.slug} className="st" style={delay(i)}>
+                    <ProjectCard project={p} stats={stats[p.repo]} />
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      )}
     </>
   );
 }

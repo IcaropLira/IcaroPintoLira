@@ -9,6 +9,8 @@ type PageSEO = {
   image?: string;
   imageAlt?: string;
   structuredData?: Record<string, unknown>;
+  /** Páginas que não devem ir para o Google (ex.: 404). */
+  noindex?: boolean;
 };
 
 function setMeta(attribute: 'name' | 'property', key: string, content: string): void {
@@ -41,7 +43,7 @@ export function usePageTitle(title: string, seo: PageSEO = {}): void {
 
     document.title = pageTitle;
     setMeta('name', 'description', description);
-    setMeta('name', 'robots', 'index,follow,max-image-preview:large');
+    setMeta('name', 'robots', seo.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large');
     setMeta('property', 'og:type', 'website');
     setMeta('property', 'og:site_name', 'Ícaro Pinto Lira');
     setMeta('property', 'og:title', pageTitle);
@@ -57,6 +59,10 @@ export function usePageTitle(title: string, seo: PageSEO = {}): void {
     setCanonical(canonical);
 
     let script = document.getElementById('page-seo-jsonld') as HTMLScriptElement | null;
+    // O HTML pré-renderizado já traz o JSON-LD completo desta rota (scripts/prerender.mjs);
+    // só reescreve quando a navegação acontece dentro do app, para outra rota.
+    if (script?.dataset.path === (seo.path ?? window.location.pathname)) return;
+    if (script) delete script.dataset.path;
     if (!script) {
       script = document.createElement('script');
       script.id = 'page-seo-jsonld';
@@ -82,5 +88,5 @@ export function usePageTitle(title: string, seo: PageSEO = {}): void {
       ...(seo.structuredData ? { mainEntity: seo.structuredData } : {})
     };
     script.textContent = JSON.stringify(pageData);
-  }, [title, seo.description, seo.path, seo.image, seo.imageAlt, seo.structuredData]);
+  }, [title, seo.description, seo.path, seo.image, seo.imageAlt, seo.structuredData, seo.noindex]);
 }

@@ -3,8 +3,11 @@
   <url>
     <loc>https://icaropintolira.vercel.app/</loc>
     <image:image><image:loc>https://icaropintolira.vercel.app/assets/icaro-pinto-lira.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/icaro-pinto-lira-opi-2026-medalha-de-prata-palco.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/competicoes/icaro-pinto-lira-obi-2026-final-grupo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/competicoes/icaro-pinto-lira-maratona-nordestina-pensao-de-pet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/competicoes/icaro-pinto-lira-maratona-sacc-2026-pensao-de-pet.jpg</image:loc></image:image>
     <image:image><image:loc>https://icaropintolira.vercel.app/assets/hsm-logo.svg</image:loc></image:image>
-    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/opi-palco.jpg</image:loc></image:image>
     <image:image><image:loc>https://icaropintolira.vercel.app/assets/vim-logo.svg</image:loc></image:image>
     <image:image><image:loc>https://icaropintolira.vercel.app/assets/neovim-logo.svg</image:loc></image:image>
     <image:image><image:loc>https://icaropintolira.vercel.app/assets/terminal-logo.svg</image:loc></image:image>
@@ -17,15 +20,37 @@
   </url>
   <url>
     <loc>https://icaropintolira.vercel.app/conquistas</loc>
-    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/opi-palco.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/icaro-pinto-lira-opi-2026-medalha-de-prata-palco.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/competicoes/icaro-pinto-lira-obi-2026-final-grupo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/competicoes/icaro-pinto-lira-maratona-nordestina-pensao-de-pet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/competicoes/icaro-pinto-lira-maratona-sacc-2026-pensao-de-pet.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://icaropintolira.vercel.app/conquistas/opi-2026</loc>
-    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/opi-palco.jpg</image:loc></image:image>
-    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/opi-palco-lateral.jpg</image:loc></image:image>
-    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/opi-equipe.jpg</image:loc></image:image>
-    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/opi-medalhistas.jpg</image:loc></image:image>
-    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/opi-medalha.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/icaro-pinto-lira-opi-2026-medalha-de-prata-palco.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/icaro-pinto-lira-opi-2026-durante-a-prova.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/icaro-pinto-lira-opi-2026-cerimonia-de-premiacao.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/icaro-pinto-lira-opi-2026-equipe-pensao-de-pet-ii.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/icaro-pinto-lira-opi-2026-competidores.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/icaro-pinto-lira-opi-2026-medalhistas.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/conquistas/icaro-pinto-lira-opi-2026-medalha-e-certificado.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://icaropintolira.vercel.app/conquistas/obi-2026-final</loc>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/competicoes/icaro-pinto-lira-obi-2026-final-grupo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/competicoes/icaro-pinto-lira-obi-2026-final-selfie.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/competicoes/icaro-pinto-lira-obi-2026-final-nivel-senior.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://icaropintolira.vercel.app/conquistas/maratona-nordestina-2026</loc>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/competicoes/icaro-pinto-lira-maratona-nordestina-pensao-de-pet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/competicoes/icaro-pinto-lira-maratona-nordestina-placa-da-equipe.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://icaropintolira.vercel.app/conquistas/maratona-sacc-2026</loc>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/competicoes/icaro-pinto-lira-maratona-sacc-2026-pensao-de-pet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/competicoes/icaro-pinto-lira-maratona-sacc-2026-laboratorio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://icaropintolira.vercel.app/assets/competicoes/icaro-pinto-lira-maratona-sacc-2026-participantes.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://icaropintolira.vercel.app/projetos/hiraku-setup</loc>

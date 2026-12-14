@@ -176,3 +176,36 @@
 .hub-next b{font:500 21px 'Playfair Display',serif}
 .hub-next p{color:var(--mut);font-size:14px;margin-top:2px}
 @media(max-width:560px){.hub-year{margin-top:48px}.hub-stats{gap:28px}.hub-next{flex-direction:column;align-items:flex-start}}
+
+/* competições: cartões sem página, sem foto e com resultado */
+.hub-card.static:hover{transform:none;border-color:var(--line);box-shadow:none}
+.hub-card-img.empty{display:grid;place-items:center;background:radial-gradient(240px 160px at 30% 30%,#ee0f7f2e,transparent 70%),linear-gradient(135deg,#24153b,#140d24)}
+.hub-card-sigla{font:italic 500 clamp(40px,6vw,56px)/1 'Playfair Display',Georgia,serif;background:var(--silver-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hub-medal.part{background:#0d0817cc;color:var(--tx);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.hub-count{position:absolute;right:14px;bottom:14px;font:11px 'Fira Code',monospace;color:var(--tx);background:#0d0817cc;border:1px solid var(--line);border-radius:999px;padding:4px 10px;backdrop-filter:blur(8px)}
+.hub-note{color:var(--mut);max-width:640px;margin:-8px 0 26px}
+.hub-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Home: faixa "Outras competições" */
+.ach-comps{margin-top:26px}
+.ach-comps-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+.ach-comps-h h3{font-size:22px}
+.ach-comps-h a{font:13px 'Fira Code',monospace;color:var(--pk2)}
+.ach-comps ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ach-comps li>a,.ach-comps li>div{display:flex;align-items:center;gap:14px;height:100%;padding:10px 14px 10px 10px;background:linear-gradient(180deg,#1b1330,var(--card));border:1px solid var(--line);border-radius:16px;transition:.2s}
+.ach-comps li>a:hover{border-color:var(--pk);transform:translateY(-2px)}
+.ach-comp-img{flex-shrink:0;width:64px;height:64px;border-radius:12px;overflow:hidden;background:#0a0612;display:grid;place-items:center}
+.ach-comp-img img{width:100%;height:100%;object-fit:cover}
+.ach-comp-img i{font:italic 500 15px 'Playfair Display',serif;color:var(--silver)}
+.ach-comp-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ach-comp-txt b{font:500 16px/1.25 'Playfair Display',serif;color:var(--tx)}
+.ach-comp-txt small{font:12px 'Fira Code',monospace;color:var(--mut)}
+
+/* página gerada de competição */
+.ev h1{font-size:clamp(36px,5.4vw,64px)}
+.ev-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:22px 0 24px;max-width:560px}
+.ev-facts div{background:#ffffff06;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.ev-facts dt{font:11px 'Fira Code',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--pk2)}
+.ev-facts dd{margin:2px 0 0;font-size:14px;color:var(--tx)}
+.ev-main img{object-fit:contain}
+.ev-more{padding-top:24px}

@@ -2,7 +2,7 @@ import type { Category, Project } from '../types';
 
 const projectFiles = import.meta.glob('/content/projects/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const aboutFiles = import.meta.glob('/content/about.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-const CATEGORIES: readonly Category[] = ['setup', 'apps', 'competitiva', 'lib'];
+const CATEGORIES: readonly Category[] = ['setup', 'apps', 'competitiva', 'lib', 'edificacoes'];
 
 export function parseFrontmatter(src: string): { data: Record<string, string>; body: string } {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(src);

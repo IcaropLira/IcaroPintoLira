@@ -1,10 +1,10 @@
 import { useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import Lightbox, { type Photo } from '../components/Lightbox';
+import Lightbox from '../components/Lightbox';
 import Medal from '../components/Medal';
 import Reveal from '../components/Reveal';
 import Sparkle from '../components/Sparkle';
-import { NEWTON_QUOTE } from '../data/achievements';
+import { NEWTON_QUOTE, type CompetitionEvent } from '../data/achievements';
 import '../styles-conquistas.css';
 
 const OPI_SITE = 'https://www.dsc.ufcg.edu.br/~opi/';
@@ -32,16 +32,14 @@ const CATEGORIES = [
   { t: 'Avançado Sênior', p: 'Estudantes do ensino superior, no mesmo formato do Avançado Júnior.' },
 ] as const;
 
-const PHOTOS: Photo[] = [
-  { src: 'opi-palco.jpg', w: 1280, h: 1280, alt: 'Equipe Pensão de Pet II, da UFCG, no palco da premiação da Olimpíada Paraibana de Informática 2026', caption: 'Recebendo a medalha no palco, com os certificados nas mãos' },
-  { src: 'opi-palco-lateral.jpg', w: 854, h: 1280, alt: 'Cerimônia de premiação da Olimpíada Paraibana de Informática 2026 vista de outro ângulo', caption: 'A cerimônia de premiação vista de outro ângulo' },
-  { src: 'opi-equipe.jpg', w: 886, h: 1182, alt: 'Equipe Pensão de Pet II reunida com medalhas e certificados após a OPI 2026', caption: 'A equipe com as medalhas e os certificados' },
-  { src: 'opi-medalhistas.jpg', w: 1280, h: 720, alt: 'Medalhistas da Olimpíada Paraibana de Informática 2026 reunidos após a cerimônia', caption: 'Medalhistas reunidos depois da cerimônia' },
-  { src: 'opi-medalha.jpg', w: 852, h: 1280, alt: 'Participante da OPI 2026 exibindo a medalha de prata e o certificado diante do painel oficial', caption: 'Medalha e certificado, em frente ao painel da OPI' },
-];
 
-export default function OpiPage() {
+
+export default function OpiPage({ event }: { event: CompetitionEvent }) {
   const [open, setOpen] = useState<number | null>(null);
+  const PHOTOS = event.fotos;
+  const teamIndex = Math.max(0, PHOTOS.findIndex((p) => p.src.includes('equipe-pensao-de-pet')));
+  const main = PHOTOS[0];
+  const team = PHOTOS[teamIndex];
 
   return (
     <article className="opi">
@@ -72,8 +70,7 @@ export default function OpiPage() {
           </div>
           <div className="opi-main up" style={{ '--d': 2 } as CSSProperties}>
             <button type="button" className="opi-main-btn" onClick={() => setOpen(0)} aria-label="Ampliar a foto do palco">
-              <img src="/assets/conquistas/opi-palco.jpg" width={1280} height={1280} fetchPriority="high"
-                alt={PHOTOS[0]?.alt} />
+              {main && <img src={main.src} width={main.w} height={main.h} fetchPriority="high" alt={main.alt} />}
             </button>
             <Medal className="opi-main-medal" size={132} />
             <span className="opi-chip">Cerimônia de premiação</span>
@@ -112,8 +109,8 @@ export default function OpiPage() {
             </ul>
           </Reveal>
           <Reveal>
-            <button type="button" className="opi-team-photo" onClick={() => setOpen(2)} aria-label="Ampliar a foto da equipe">
-              <img src="/assets/conquistas/opi-equipe.jpg" width={886} height={1182} loading="lazy" alt={PHOTOS[2]?.alt} />
+            <button type="button" className="opi-team-photo" onClick={() => setOpen(teamIndex)} aria-label="Ampliar a foto da equipe">
+              {team && <img src={team.src} width={team.w} height={team.h} loading="lazy" alt={team.alt} />}
             </button>
           </Reveal>
         </div>
@@ -187,10 +184,10 @@ export default function OpiPage() {
             <div className="opi-gallery">
               {PHOTOS.map((p, i) => (
                 <figure key={p.src} className="st" style={{ ...delay(i), '--ar': (p.w / p.h).toFixed(3) } as CSSProperties}>
-                  <button type="button" onClick={() => setOpen(i)} aria-label={`Ampliar: ${p.caption}`}>
-                    <img src={`/assets/conquistas/${p.src}`} width={p.w} height={p.h} loading="lazy" alt={p.alt} />
+                  <button type="button" onClick={() => setOpen(i)} aria-label={`Ampliar: ${p.legenda}`}>
+                    <img src={p.src} width={p.w} height={p.h} loading="lazy" alt={p.alt} />
                   </button>
-                  <figcaption>{p.caption}</figcaption>
+                  <figcaption>{p.legenda}</figcaption>
                 </figure>
               ))}
             </div>

@@ -4,8 +4,10 @@ import Home from './pages/Home';
 import ConquistaPage from './pages/ConquistaPage';
 import ConquistasHub from './pages/ConquistasHub';
 import ProjectPage from './pages/ProjectPage';
+import { usePageTitle } from './lib/usePageTitle';
 
 function NotFound() {
+  usePageTitle('Página não encontrada', { noindex: true });
   return <div className="w proj"><h1>404</h1><p><Link to="/">Voltar ao início</Link></p></div>;
 }
 
