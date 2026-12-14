@@ -1,22 +1,32 @@
 import { Link } from 'react-router-dom';
-import { CATEGORY_NAMES, MEDAL_NAMES, type Achievement } from '../data/achievements';
+import { cover, eventHref, MEDAL_NAMES, type CompetitionEvent } from '../data/achievements';
 import '../styles-conquistas.css';
 
-/** Cartão de uma conquista na grade do hub. */
-export default function AchievementCard({ item }: { item: Achievement }) {
-  return (
-    <Link className="hub-card" to={`/conquistas/${item.slug}`}>
-      <div className="hub-card-img">
-        <img src={`/assets/conquistas/${item.photo}`} width={1280} height={1280} loading="lazy" alt={item.photoAlt} />
-        {item.medal && <span className={`hub-medal ${item.medal}`}>{MEDAL_NAMES[item.medal]}</span>}
+/** Cartão de uma conquista ou competição na grade do hub. Sem página própria, vira um cartão simples. */
+export default function AchievementCard({ item }: { item: CompetitionEvent }) {
+  const photo = cover(item);
+  const href = eventHref(item);
+  const inner = (
+    <>
+      <div className={`hub-card-img${photo ? '' : ' empty'}`}>
+        {photo
+          ? <img src={photo.src} width={photo.w} height={photo.h} loading="lazy" alt={photo.alt} />
+          : <span className="hub-card-sigla" aria-hidden="true">{item.sigla}</span>}
+        {item.medalha
+          ? <span className={`hub-medal ${item.medalha}`}>{MEDAL_NAMES[item.medalha]}</span>
+          : <span className="hub-medal part">{item.resultado}</span>}
+        {item.fotos.length > 1 && <span className="hub-count">{item.fotos.length} fotos</span>}
       </div>
       <div className="hub-card-body">
-        <div className="hub-meta"><span>{CATEGORY_NAMES[item.category]}</span><span>{item.dateLabel}</span></div>
-        <h3>{item.title}</h3>
-        <p>{item.org}</p>
+        <div className="hub-meta"><span>{item.equipe ? item.equipe.nome : item.organizacao}</span><span>{item.dataLabel}</span></div>
+        <h3>{item.titulo}</h3>
+        <p>{item.resumo}</p>
         <div className="tags">{item.tags.slice(0, 3).map((t) => <span key={t}>{t}</span>)}</div>
-        <span className="hub-more">Abrir →</span>
+        {href && <span className="hub-more">Ver as fotos →</span>}
       </div>
-    </Link>
+    </>
   );
+  return href
+    ? <Link className="hub-card" to={href}>{inner}</Link>
+    : <article className="hub-card static">{inner}</article>;
 }

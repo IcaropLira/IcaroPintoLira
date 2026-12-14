@@ -1,1 +1,29 @@
-{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}
+{
+  "redirects": [
+    {
+      "source": "/assets/conquistas/opi-palco.jpg",
+      "destination": "/assets/conquistas/icaro-pinto-lira-opi-2026-medalha-de-prata-palco.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/assets/conquistas/opi-palco-lateral.jpg",
+      "destination": "/assets/conquistas/icaro-pinto-lira-opi-2026-cerimonia-de-premiacao.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/assets/conquistas/opi-equipe.jpg",
+      "destination": "/assets/conquistas/icaro-pinto-lira-opi-2026-equipe-pensao-de-pet-ii.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/assets/conquistas/opi-medalhistas.jpg",
+      "destination": "/assets/conquistas/icaro-pinto-lira-opi-2026-medalhistas.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/assets/conquistas/opi-medalha.jpg",
+      "destination": "/assets/conquistas/icaro-pinto-lira-opi-2026-medalha-e-certificado.jpg",
+      "permanent": true
+    }
+  ]
+}

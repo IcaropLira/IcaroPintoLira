@@ -1,0 +1,132 @@
+{
+  "eventos": [
+    {
+      "slug": "opi-2026",
+      "tipo": "conquista",
+      "pagina": "propria",
+      "destaque": true,
+      "titulo": "Medalha de prata na OPI 2026",
+      "competicao": "Olimpíada Paraibana de Informática 2026",
+      "sigla": "OPI",
+      "resultado": "Medalha de prata",
+      "medalha": "prata",
+      "badge": "✦ Conquista recente",
+      "ano": 2026,
+      "data": "2026-08-08",
+      "dataLabel": "Edição 2026",
+      "organizacao": "Olimpíada Paraibana de Informática",
+      "instituicao": "UFCG",
+      "local": "Campina Grande, PB",
+      "equipe": { "nome": "Pensão de Pet II", "membros": ["Ícaro Pinto Lira", "Guilherme Jales Marinho", "Henrique Souza Santos"] },
+      "resumo": "Em equipe com Guilherme Jales Marinho e Henrique Souza Santos, representei a UFCG no Avançado Júnior da Olimpíada Paraibana de Informática e voltei do palco com a medalha de prata.",
+      "descricaoSeo": "Ícaro Pinto Lira conquista medalha de prata no Avançado Júnior da Olimpíada Paraibana de Informática 2026 pela UFCG. Veja a história, a equipe, o resultado oficial e a galeria de fotos.",
+      "tags": ["OPI 2026", "Avançado Júnior", "Equipe de 3", "UFCG"],
+      "fotos": [
+        { "src": "/assets/conquistas/icaro-pinto-lira-opi-2026-medalha-de-prata-palco.jpg", "w": 1280, "h": 1280, "alt": "Ícaro Pinto Lira e a equipe Pensão de Pet II, da UFCG, no palco da premiação da Olimpíada Paraibana de Informática 2026", "legenda": "Recebendo a medalha no palco, com os certificados nas mãos" },
+        { "src": "/assets/conquistas/icaro-pinto-lira-opi-2026-durante-a-prova.jpg", "w": 1179, "h": 1046, "alt": "Ícaro Pinto Lira, Guilherme Jales Marinho e Henrique Souza Santos resolvendo problemas durante a prova da OPI 2026", "legenda": "Durante a prova: eu, Jales e Henrique, a Pensão de Pet II, no computador" },
+        { "src": "/assets/conquistas/icaro-pinto-lira-opi-2026-cerimonia-de-premiacao.jpg", "w": 960, "h": 1280, "alt": "Cerimônia de premiação da Olimpíada Paraibana de Informática 2026, com Ícaro Pinto Lira e a equipe da UFCG", "legenda": "A cerimônia de premiação vista de outro ângulo" },
+        { "src": "/assets/conquistas/icaro-pinto-lira-opi-2026-equipe-pensao-de-pet-ii.jpg", "w": 886, "h": 1182, "alt": "Equipe Pensão de Pet II, de Ícaro Pinto Lira, com medalhas e certificados após a OPI 2026", "legenda": "A equipe com as medalhas e os certificados" },
+        { "src": "/assets/conquistas/icaro-pinto-lira-opi-2026-competidores.jpg", "w": 1179, "h": 1047, "alt": "Ícaro Pinto Lira com os competidores da Olimpíada Paraibana de Informática 2026 depois da prova", "legenda": "Todo mundo reunido depois da prova" },
+        { "src": "/assets/conquistas/icaro-pinto-lira-opi-2026-medalhistas.jpg", "w": 1280, "h": 720, "alt": "Ícaro Pinto Lira e os medalhistas da Olimpíada Paraibana de Informática 2026 reunidos após a cerimônia", "legenda": "Medalhistas reunidos depois da cerimônia" },
+        { "src": "/assets/conquistas/icaro-pinto-lira-opi-2026-medalha-e-certificado.jpg", "w": 852, "h": 1280, "alt": "Ícaro Pinto Lira exibindo a medalha de prata e o certificado da OPI 2026 diante do painel oficial", "legenda": "Medalha e certificado, em frente ao painel da OPI" }
+      ],
+      "links": [
+        { "label": "Resultado oficial", "href": "https://dsc.ufcg.edu.br/~opi/resultados/2026/resultado-avancado-junior-2026.pdf" },
+        { "label": "Site da OPI", "href": "https://www.dsc.ufcg.edu.br/~opi/" }
+      ]
+    },
+    {
+      "slug": "obi-2026-final",
+      "tipo": "participacao",
+      "pagina": "galeria",
+      "titulo": "Finalista da OBI 2026",
+      "competicao": "Olimpíada Brasileira de Informática 2026",
+      "sigla": "OBI",
+      "resultado": "Finalista",
+      "ano": 2026,
+      "dataLabel": "Final · 2026",
+      "organizacao": "Olimpíada Brasileira de Informática",
+      "instituicao": "UFCG",
+      "local": "Colégio Motiva, Campina Grande, PB",
+      "nivel": "Programação · Nível Sênior",
+      "resumo": "Cheguei à fase final da Olimpíada Brasileira de Informática, na modalidade Programação, Nível Sênior. A prova da 3ª fase foi no Colégio Motiva, em Campina Grande, junto com outros finalistas da região.",
+      "descricaoSeo": "Ícaro Pinto Lira, estudante de Ciência da Computação da UFCG, foi finalista da Olimpíada Brasileira de Informática (OBI) 2026, na modalidade Programação, Nível Sênior. Fotos da 3ª fase em Campina Grande.",
+      "tags": ["OBI 2026", "Finalista", "Programação", "Nível Sênior"],
+      "fotos": [
+        { "src": "/assets/competicoes/icaro-pinto-lira-obi-2026-final-grupo.jpg", "w": 1179, "h": 975, "alt": "Ícaro Pinto Lira com os finalistas da Olimpíada Brasileira de Informática 2026 em Campina Grande", "legenda": "Finalistas reunidos depois da prova da 3ª fase" },
+        { "src": "/assets/competicoes/icaro-pinto-lira-obi-2026-final-selfie.jpg", "w": 587, "h": 1047, "alt": "Selfie de Ícaro Pinto Lira com amigos na final da OBI 2026", "legenda": "Selfie com a galera da final" },
+        { "src": "/assets/competicoes/icaro-pinto-lira-obi-2026-final-nivel-senior.jpg", "w": 586, "h": 1047, "alt": "Etiqueta com o nome de Ícaro Pinto Lira na 3ª fase da OBI 2026, Programação, Nível Sênior, no Colégio Motiva", "legenda": "Meu lugar na prova: 3ª fase da OBI, Programação, Nível Sênior" }
+      ],
+      "links": [
+        { "label": "Site da OBI", "href": "https://olimpiada.ic.unicamp.br/" }
+      ]
+    },
+    {
+      "slug": "maratona-nordestina-2026",
+      "tipo": "participacao",
+      "pagina": "galeria",
+      "titulo": "Maratona Nordestina de Programação",
+      "competicao": "Maratona Nordestina de Programação 2026",
+      "sigla": "Nordestina",
+      "resultado": "Participação",
+      "ano": 2026,
+      "dataLabel": "2026",
+      "organizacao": "Maratona Nordestina de Programação",
+      "instituicao": "UFCG",
+      "equipe": { "nome": "Pensão de Pet", "membros": ["Hélder Lucas", "Ícaro Pinto Lira", "Samuel Ayan"] },
+      "resumo": "Competi na Maratona Nordestina de Programação pela equipe Pensão de Pet, com Hélder Lucas e Samuel Ayan: problemas de algoritmos em equipe, no formato das maratonas ICPC.",
+      "descricaoSeo": "Ícaro Pinto Lira na Maratona Nordestina de Programação 2026 pela equipe Pensão de Pet, com Hélder Lucas e Samuel Ayan. Fotos da equipe e da competição.",
+      "tags": ["Maratona", "Pensão de Pet", "Equipe de 3", "ICPC"],
+      "fotos": [
+        { "src": "/assets/competicoes/icaro-pinto-lira-maratona-nordestina-pensao-de-pet.jpg", "w": 1179, "h": 1046, "alt": "Ícaro Pinto Lira com a equipe Pensão de Pet e amigos na Maratona Nordestina de Programação", "legenda": "A Pensão de Pet e os amigos na maratona, com os balões" },
+        { "src": "/assets/competicoes/icaro-pinto-lira-maratona-nordestina-placa-da-equipe.jpg", "w": 1179, "h": 1047, "alt": "Placa da equipe Pensão de Pet na Maratona Nordestina de Programação, com os nomes Hélder Lucas, Ícaro Pinto Lira e Samuel Ayan", "legenda": "A placa da equipe: Hélder Lucas, Ícaro Pinto Lira e Samuel Ayan" }
+      ],
+      "links": []
+    },
+    {
+      "slug": "maratona-sacc-2026",
+      "tipo": "participacao",
+      "pagina": "galeria",
+      "titulo": "Maratona de Programação da VIII SACC",
+      "competicao": "Maratona de Programação da VIII SACC (Semana Acadêmica de Ciência da Computação da UFCG) 2026",
+      "sigla": "SACC",
+      "resultado": "Participação",
+      "ano": 2026,
+      "data": "2026-05",
+      "dataLabel": "Maio de 2026",
+      "organizacao": "Semana Acadêmica de Ciência da Computação da UFCG",
+      "instituicao": "UFCG",
+      "local": "UFCG, Campina Grande, PB",
+      "equipe": { "nome": "Pensão de Pet" },
+      "resumo": "A maratona de programação da VIII Semana Acadêmica de Ciência da Computação da UFCG reuniu a galera do curso num laboratório cheio de balões. Fui com a turma da Pensão de Pet, que levou as equipes I e II.",
+      "descricaoSeo": "Ícaro Pinto Lira na Maratona de Programação da VIII SACC, Semana Acadêmica de Ciência da Computação da UFCG 2026, com as equipes Pensão de Pet I e II. Fotos da competição.",
+      "tags": ["SACC 2026", "UFCG", "Pensão de Pet", "Maratona"],
+      "fotos": [
+        { "src": "/assets/competicoes/icaro-pinto-lira-maratona-sacc-2026-pensao-de-pet.jpg", "w": 716, "h": 421, "alt": "Ícaro Pinto Lira e as equipes Pensão de Pet I e II com balões e placas na Maratona de Programação da VIII SACC, na UFCG", "legenda": "Pensão de Pet I e II, com as placas e os balões" },
+        { "src": "/assets/competicoes/icaro-pinto-lira-maratona-sacc-2026-laboratorio.jpg", "w": 716, "h": 422, "alt": "Ícaro Pinto Lira no laboratório da UFCG durante a Maratona de Programação da VIII SACC", "legenda": "No laboratório, durante a prova" },
+        { "src": "/assets/competicoes/icaro-pinto-lira-maratona-sacc-2026-participantes.jpg", "w": 716, "h": 423, "alt": "Participantes da Maratona de Programação da VIII SACC, Semana Acadêmica de Ciência da Computação da UFCG 2026, com Ícaro Pinto Lira", "legenda": "Todos os participantes da maratona" }
+      ],
+      "links": [
+        { "label": "Fotos da OPI no Instagram", "href": "https://www.instagram.com/p/DY0JTx3iQ-w/" }
+      ]
+    },
+    {
+      "slug": "maratona-mista-wcc",
+      "tipo": "participacao",
+      "pagina": "nenhuma",
+      "titulo": "II Maratona Mista WCC",
+      "competicao": "II Maratona Mista WCC",
+      "sigla": "WCC",
+      "resultado": "Participação",
+      "ano": 2026,
+      "dataLabel": "2026",
+      "organizacao": "WCC",
+      "instituicao": "UFCG",
+      "resumo": "Participei da segunda edição da Maratona Mista WCC. Dessa vez não tirei foto.",
+      "descricaoSeo": "Ícaro Pinto Lira na II Maratona Mista WCC.",
+      "tags": ["Maratona", "Equipe mista"],
+      "fotos": [],
+      "links": []
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
+import type { EventPhoto } from '../data/achievements';
 
-export interface Photo { src: string; alt: string; caption: string; w: number; h: number }
+export type Photo = EventPhoto;
 
 interface Props { photos: Photo[]; index: number | null; onChange: (i: number | null) => void }
 
@@ -37,12 +38,12 @@ export default function Lightbox({ photos, index, onChange }: Props) {
   return (
     <div className="lb" role="dialog" aria-modal="true" aria-label="Galeria de fotos" onClick={() => onChange(null)}>
       <button ref={closeRef} type="button" className="lb-x" aria-label="Fechar" onClick={() => onChange(null)}>×</button>
-      <button type="button" className="lb-n prev" aria-label="Foto anterior" onClick={(e) => { e.stopPropagation(); go(-1); }}>‹</button>
+      {photos.length > 1 && <button type="button" className="lb-n prev" aria-label="Foto anterior" onClick={(e) => { e.stopPropagation(); go(-1); }}>‹</button>}
       <figure onClick={(e) => e.stopPropagation()}>
-        <img src={`/assets/conquistas/${p.src}`} width={p.w} height={p.h} alt={p.alt} />
-        <figcaption>{p.caption}<span>{index + 1} / {photos.length}</span></figcaption>
+        <img src={p.src} width={p.w} height={p.h} alt={p.alt} />
+        <figcaption>{p.legenda}<span>{index + 1} / {photos.length}</span></figcaption>
       </figure>
-      <button type="button" className="lb-n next" aria-label="Próxima foto" onClick={(e) => { e.stopPropagation(); go(1); }}>›</button>
+      {photos.length > 1 && <button type="button" className="lb-n next" aria-label="Próxima foto" onClick={(e) => { e.stopPropagation(); go(1); }}>›</button>}
     </div>
   );
 }

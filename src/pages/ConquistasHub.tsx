@@ -1,37 +1,32 @@
-import { useMemo, useState, type CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, type CSSProperties } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import AchievementCard from '../components/AchievementCard';
 import AchievementFeature from '../components/AchievementFeature';
 import Reveal from '../components/Reveal';
 import Sparkle from '../components/Sparkle';
-import { achievements, CATEGORY_NAMES, featuredAchievement, type AchievementCategory } from '../data/achievements';
+import { achievements, cover, featuredAchievement, participations } from '../data/achievements';
 import { usePageTitle } from '../lib/usePageTitle';
 import '../styles-conquistas.css';
 
-type Filter = 'todas' | AchievementCategory;
 const delay = (i: number) => ({ '--i': i }) as CSSProperties;
 
 export default function ConquistasHub() {
-  usePageTitle('Conquistas', {
-    path: '/conquistas',
-    description: 'Galeria de conquistas de Ícaro Pinto Lira: medalhas, competições de programação, certificados e marcos acadêmicos na UFCG.',
-    image: '/assets/conquistas/opi-palco.jpg',
-    imageAlt: 'Cerimônia de premiação da Olimpíada Paraibana de Informática 2026, com a equipe da UFCG'
-  });
-  const [filter, setFilter] = useState<Filter>('todas');
-
   const featured = featuredAchievement();
-  const categories = useMemo(() => [...new Set(achievements.map((a) => a.category))], []);
-  //const medals = achievements.filter((a) => a.medal).length;
-  //const latest = Math.max(...achievements.map((a) => a.year));
+  const featuredPhoto = featured ? cover(featured) : undefined;
+  usePageTitle('Conquistas e competições', {
+    path: '/conquistas',
+    description: 'Conquistas e competições de Ícaro Pinto Lira: medalha de prata na OPI 2026, finalista da OBI 2026, Maratona Nordestina, Maratona da SACC na UFCG e outras competições de programação, com fotos.',
+    image: featuredPhoto?.src,
+    imageAlt: featuredPhoto?.alt,
+  });
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
 
-  // Com o filtro "todas", o destaque aparece grande no topo e sai da grade.
-  const showFeature = filter === 'todas' && !!featured;
-  const list = achievements
-    .filter((a) => (filter === 'todas' ? true : a.category === filter))
-    .filter((a) => !(showFeature && a.slug === featured?.slug))
-    .sort((a, b) => b.year - a.year);
-  const years = [...new Set(list.map((a) => a.year))];
+  const otherAchievements = achievements.filter((a) => a.slug !== featured?.slug);
+  const medals = achievements.filter((a) => a.medalha).length;
+  const photoCount = [...achievements, ...participations].reduce((n, e) => n + e.fotos.length, 0);
 
   return (
     <div className="hub">
@@ -48,43 +43,45 @@ export default function ConquistasHub() {
         <div className="w hub-hero-in">
           <Link className="back" to="/">← Início</Link>
           <div className="sub up" style={{ '--d': 0 } as CSSProperties}>Conquistas</div>
-          <h1 className="up" style={{ '--d': 1 } as CSSProperties}>Prêmios, medalhas <em>e marcos.</em></h1>
+          <h1 className="up" style={{ '--d': 1 } as CSSProperties}>Prêmios, medalhas <em>e competições.</em></h1>
           <p className="hub-lead up" style={{ '--d': 2 } as CSSProperties}>
-            Tudo o que eu conquistei até aqui, com as pessoas que estavam do meu lado em cada momento.
+            Tudo o que eu conquistei até aqui, as competições em que entrei para aprender e as pessoas que estavam do meu lado em cada uma.
           </p>
-
+          <div className="hub-stats up" style={{ '--d': 3 } as CSSProperties}>
+            <div><b>{medals}</b><span>{medals === 1 ? 'medalha' : 'medalhas'}</span></div>
+            <div><b>{achievements.length + participations.length}</b><span>competições</span></div>
+            <div><b>{photoCount}</b><span>fotos</span></div>
+          </div>
         </div>
       </div>
 
       <section className="hub-sec">
         <div className="w">
-          {categories.length > 1 && (
-            <div className="chips hub-chips" role="group" aria-label="Filtrar por categoria">
-              {(['todas', ...categories] as Filter[]).map((f) => (
-                <button key={f} type="button" className={`chip ${f === filter ? 'on' : ''}`} aria-pressed={f === filter} onClick={() => setFilter(f)}>
-                  {f === 'todas' ? 'Todas' : CATEGORY_NAMES[f]}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {showFeature && featured && (
+          {featured && (
             <Reveal>
               <div className="k hub-k">Em destaque</div>
               <AchievementFeature item={featured} cta="Abrir a página da conquista →" />
             </Reveal>
           )}
 
-          {years.map((y) => (
-            <Reveal key={y}>
-              <div className="hub-year"><h2>{y}</h2><span aria-hidden="true" /></div>
+          {otherAchievements.length > 0 && (
+            <Reveal>
+              <div className="hub-year"><h2>Prêmios</h2><span aria-hidden="true" /></div>
               <div className="hub-grid">
-                {list.filter((a) => a.year === y).map((a, i) => (
-                  <div key={a.slug} className="st" style={delay(i)}><AchievementCard item={a} /></div>
-                ))}
+                {otherAchievements.map((a, i) => <div key={a.slug} className="st" style={delay(i)}><AchievementCard item={a} /></div>)}
               </div>
             </Reveal>
-          ))}
+          )}
+
+          {participations.length > 0 && (
+            <Reveal>
+              <div className="hub-year" id="competicoes"><h2>Competições</h2><span aria-hidden="true" /></div>
+              <p className="hub-note">Nem toda competição termina em medalha. Estas foram as provas em que eu entrei para competir, treinar e aprender com quem estava do lado.</p>
+              <div className="hub-grid">
+                {participations.map((a, i) => <div key={a.slug} className="st" style={delay(i)}><AchievementCard item={a} /></div>)}
+              </div>
+            </Reveal>
+          )}
 
           <Reveal>
             <div className="hub-next">

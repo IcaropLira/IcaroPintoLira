@@ -1,4 +1,5 @@
-export type Category = 'setup' | 'apps' | 'competitiva' | 'lib';
+/** edificacoes: ferramentas e utilitários do tempo do técnico em Edificações, no IF. */
+export type Category = 'setup' | 'apps' | 'competitiva' | 'lib' | 'edificacoes';
 
 export interface Project {
   slug: string;
